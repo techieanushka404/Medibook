@@ -2207,7 +2207,58 @@
         </div>
     </footer>
 
-    <script>
+    <!-- Login Modal -->
+<div class="modal" id="loginModal">
+    <div class="modal-content">
+        <span class="close-modal" id="closeLoginModal">&times;</span>
+        <div class="modal-title">Login to MediBook</div>
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="loginEmail">Email</label>
+                <input type="email" id="loginEmail" class="form-control" required>
+            </div>
+            <div class="form-group">
+                <label for="loginPassword">Password</label>
+                <input type="password" id="loginPassword" class="form-control" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Login</button>
+            <p style="margin-top: 10px; text-align: center;">
+                Don't have an account? <a href="#" id="switchToSignup">Sign up</a>
+            </p>
+        </form>
+    </div>
+</div>
+
+<!-- Signup Modal -->
+<div class="modal" id="signupModal">
+    <div class="modal-content">
+        <span class="close-modal" id="closeSignupModal">&times;</span>
+        <div class="modal-title">Sign Up for MediBook</div>
+        <form id="signupForm">
+            <div class="form-group">
+                <label for="signupName">Full Name</label>
+                <input type="text" id="signupName" class="form-control" required>
+            </div>
+            <div class="form-group">
+                <label for="signupEmail">Email</label>
+                <input type="email" id="signupEmail" class="form-control" required>
+            </div>
+            <div class="form-group">
+                <label for="signupPassword">Password</label>
+                <input type="password" id="signupPassword" class="form-control" required minlength="6">
+            </div>
+            <div class="form-group">
+                <label for="signupConfirmPassword">Confirm Password</label>
+                <input type="password" id="signupConfirmPassword" class="form-control" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Sign Up</button>
+            <p style="margin-top: 10px; text-align: center;">
+                Already have an account? <a href="#" id="switchToLogin">Login</a>
+            </p>
+        </form>
+    </div>
+</div>
+<script>
         // Enhanced sample data with doctor profiles and live status
         const doctors = [
             {
@@ -2321,7 +2372,236 @@
                 location: "Delhi",
                 isLive: true,
                 distance: "1.8 km"
-            }
+            },
+            // ... (existing doctors)
+
+{
+    id: 5,
+    name: "Dr. Anushka Patel",
+    specialty: "Gynecologist",
+    experience: "11 years",
+    rating: 4.8,
+    reviews: 142,
+    fee: "$140",
+    availability: "Mon, Wed, Fri",
+    languages: ["English", "Hindi"],
+    description: "Expert in women's health with a focus on preventive care and family planning.",
+    about: "Dr. Lisa Patel is a dedicated gynecologist with over 11 years of experience in women's health. She specializes in reproductive health, prenatal care, and minimally invasive procedures. Dr. Patel is committed to providing compassionate, patient-centered care and empowering women to take control of their health.",
+    education: [
+        "MD - University of Mumbai",
+        "Residency in Gynecology - Tata Memorial Hospital",
+        "Fellowship in Reproductive Medicine - Cleveland Clinic"
+    ],
+    specializations: [
+        "Prenatal Care",
+        "Family Planning",
+        "Menopause Management",
+        "Minimally Invasive Surgery"
+    ],
+    image: "Anushka.jpeg",
+    location: "Mumbai",
+    isLive: false,
+    distance: "6.3 km"
+},
+{
+    id: 6,
+    name: "Dr. Kashish Pandey",
+    specialty: "Psychiatrist",
+    experience: "9 years",
+    rating: 4.6,
+    reviews: 98,
+    fee: "$160",
+    availability: "Tue, Thu, Sat",
+    languages: ["English", "Korean"],
+    description: "Specialist in mental health disorders with expertise in therapy and medication management.",
+    about: "Dr. Robert Kim is a board-certified psychiatrist with a passion for mental health advocacy. With 9 years of experience, he has helped numerous patients overcome anxiety, depression, and other mental health challenges. Dr. Kim combines evidence-based therapy with medication management to provide holistic care.",
+    education: [
+        "MD - Seoul National University",
+        "Residency in Psychiatry - Massachusetts General Hospital",
+        "Fellowship in Child and Adolescent Psychiatry - UCLA"
+    ],
+    specializations: [
+        "Anxiety Disorders",
+        "Depression",
+        "PTSD",
+        "Child Psychiatry"
+    ],
+    image: "Kashish.jpeg",
+    location: "Bangalore",
+    isLive: true,
+    distance: "4.1 km"
+},
+    // Add these to your doctors array:
+
+{
+    id: 7,
+    name: "Dr. Amanda Torres",
+    specialty: "Dentist",
+    experience: "7 years",
+    rating: 4.4,
+    reviews: 87,
+    fee: "$100",
+    availability: "Mon-Fri",
+    languages: ["English", "Spanish"],
+    description: "Specialist in dental care with expertise in cosmetic and restorative procedures.",
+    about: "Dr. Amanda Torres is a skilled dentist dedicated to improving smiles and oral health. With 7 years of experience, she specializes in preventive care, cosmetic dentistry, and dental implants. Dr. Torres believes in patient comfort and uses the latest techniques to ensure a positive experience.",
+    education: [
+        "DDS - University of Texas",
+        "Residency in Dentistry - Baylor College of Dentistry",
+        "Certification in Cosmetic Dentistry - American Academy of Cosmetic Dentistry"
+    ],
+    specializations: [
+        "Cosmetic Dentistry",
+        "Dental Implants",
+        "Orthodontics",
+        "Preventive Care"
+    ],
+    image: "https://images.unsplash.com/photo-1607990281513-2c110a25bd8c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1634&q=80",
+    location: "Delhi",
+    isLive: false,
+    distance: "3.8 km"
+},
+{
+    id: 8,
+    name: "Dr. David Nguyen",
+    specialty: "Urologist",
+    experience: "13 years",
+    rating: 4.9,
+    reviews: 156,
+    fee: "$170",
+    availability: "Tue, Thu, Sat",
+    languages: ["English", "Vietnamese"],
+    description: "Expert in urinary tract disorders and male reproductive health.",
+    about: "Dr. David Nguyen is a leading urologist with 13 years of experience treating complex urological conditions. He specializes in minimally invasive surgeries and kidney stone treatments. Dr. Nguyen is committed to providing personalized care and staying at the forefront of urological advancements.",
+    education: [
+        "MD - University of California, San Francisco",
+        "Residency in Urology - Stanford Hospital",
+        "Fellowship in Endourology - Cleveland Clinic"
+    ],
+    specializations: [
+        "Kidney Stones",
+        "Prostate Health",
+        "Bladder Disorders",
+        "Minimally Invasive Surgery"
+    ],
+    image: "https://images.unsplash.com/photo-1582750433449-648ed127bb54?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80",
+    location: "Mumbai",
+    isLive: true,
+    distance: "5.9 km"
+},
+{
+    id: 9,
+    name: "Dr. Sophia Gupta",
+    specialty: "Endocrinologist",
+    experience: "10 years",
+    rating: 4.7,
+    reviews: 112,
+    fee: "$155",
+    availability: "Mon, Wed, Fri",
+    languages: ["English", "Hindi"],
+    description: "Specialist in hormonal disorders and diabetes management.",
+    about: "Dr. Sophia Gupta is an endocrinologist with a decade of experience in treating hormonal imbalances and metabolic disorders. She focuses on diabetes care, thyroid conditions, and osteoporosis. Dr. Gupta emphasizes lifestyle modifications and patient education for long-term health.",
+    education: [
+        "MD - All India Institute of Medical Sciences",
+        "Residency in Endocrinology - Johns Hopkins Hospital",
+        "Fellowship in Diabetes Management - Mayo Clinic"
+    ],
+    specializations: [
+        "Diabetes Management",
+        "Thyroid Disorders",
+        "Hormonal Imbalances",
+        "Osteoporosis"
+    ],
+    image: "https://images.unsplash.com/photo-1551601651-2a8555f1a136?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1332&q=80",
+    location: "Bangalore",
+    isLive: false,
+    distance: "7.2 km"
+},
+{
+    id: 10,
+    name: "Dr. James O'Connor",
+    specialty: "Ophthalmologist",
+    experience: "15 years",
+    rating: 4.5,
+    reviews: 134,
+    fee: "$145",
+    availability: "Mon-Fri",
+    languages: ["English", "Irish"],
+    description: "Eye specialist with expertise in vision correction and retinal diseases.",
+    about: "Dr. James O'Connor is a renowned ophthalmologist with 15 years of experience in eye care. He specializes in cataract surgery, glaucoma treatment, and LASIK procedures. Dr. O'Connor is passionate about preserving and improving vision for patients of all ages.",
+    education: [
+        "MD - Trinity College Dublin",
+        "Residency in Ophthalmology - Wills Eye Hospital",
+        "Fellowship in Retina Surgery - Bascom Palmer Eye Institute"
+    ],
+    specializations: [
+        "Cataract Surgery",
+        "Glaucoma",
+        "LASIK",
+        "Retinal Diseases"
+    ],
+    image: "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80",
+    location: "Delhi",
+    isLive: true,
+    distance: "2.1 km"
+},
+{
+    id: 11,
+    name: "Dr. Maria Santos",
+    specialty: "Dermatologist",
+    experience: "8 years",
+    rating: 4.6,
+    reviews: 98,
+    fee: "$130",
+    availability: "Tue, Thu, Sat",
+    languages: ["English", "Portuguese"],
+    description: "Skin specialist focusing on cosmetic dermatology and skin conditions.",
+    about: "Dr. Maria Santos is a dermatologist with 8 years of experience treating a wide range of skin conditions. She specializes in acne, eczema, and cosmetic procedures like Botox and fillers. Dr. Santos combines medical expertise with aesthetic care to help patients achieve healthy, beautiful skin.",
+    education: [
+        "MD - University of São Paulo",
+        "Residency in Dermatology - University of Miami",
+        "Certification in Cosmetic Dermatology - American Board of Dermatology"
+    ],
+    specializations: [
+        "Acne Treatment",
+        "Cosmetic Procedures",
+        "Skin Cancer Screening",
+        "Eczema Management"
+    ],
+    image: "https://images.unsplash.com/photo-1594824804732-ca8db723f8fa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80",
+    location: "Mumbai",
+    isLive: false,
+    distance: "4.5 km"
+},
+{
+    id: 12,
+    name: "Dr. Ahmed Hassan",
+    specialty: "Oncologist",
+    experience: "12 years",
+    rating: 4.8,
+    reviews: 167,
+    fee: "$200",
+    availability: "Mon, Wed, Fri",
+    languages: ["English", "Arabic"],
+    description: "Cancer specialist with expertise in chemotherapy and radiation therapy.",
+    about: "Dr. Ahmed Hassan is a dedicated oncologist with 12 years of experience in cancer treatment and research. He specializes in breast cancer, lung cancer, and immunotherapy. Dr. Hassan works closely with patients to provide compassionate care and the latest treatment options.",
+    education: [
+        "MD - Cairo University",
+        "Residency in Oncology - Memorial Sloan Kettering",
+        "Fellowship in Medical Oncology - MD Anderson Cancer Center"
+    ],
+    specializations: [
+        "Breast Cancer",
+        "Lung Cancer",
+        "Immunotherapy",
+        "Palliative Care"
+    ],
+    image: "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80",
+    location: "Bangalore",
+    isLive: true,
+    distance: "6.7 km"
+}
+
         ];
 
         // Sample reviews data
@@ -2460,6 +2740,25 @@
         const availabilityFilter = document.getElementById('availabilityFilter');
         const locationFilter = document.getElementById('locationFilter');
         const ratingFilter = document.getElementById('ratingFilter');
+        // ... (existing DOM elements)
+
+// New: Login/Signup related elements
+const loginModal = document.getElementById('loginModal');
+const signupModal = document.getElementById('signupModal');
+const closeLoginModal = document.getElementById('closeLoginModal');
+const closeSignupModal = document.getElementById('closeSignupModal');
+const loginForm = document.getElementById('loginForm');
+const signupForm = document.getElementById('signupForm');
+const switchToSignup = document.getElementById('switchToSignup');
+const switchToLogin = document.getElementById('switchToLogin');
+
+// New: User session state
+let currentUser = JSON.parse(localStorage.getItem('currentUser')) || null;
+let users = JSON.parse(localStorage.getItem('users')) || [
+    { name: 'John Doe', email: 'john@example.com', password: 'password123' },
+    { name: 'Jane Smith', email: 'jane@example.com', password: 'password123' }
+];
+
 
         // State variables
         let selectedSymptoms = [];
@@ -2491,6 +2790,8 @@
             renderDashboard();
             setupNavigation();
             setupFilters();
+            updateUserUI();
+            setupAuthModals();
             
             console.log("MediBook initialized successfully!");
         }
@@ -2563,6 +2864,22 @@
                 allDoctorsContainer.appendChild(doctorCard);
             });
         }
+        function performDoctorSearch(query) {
+    const filteredDoctors = doctors.filter(doctor => 
+        doctor.name.toLowerCase().includes(query.toLowerCase()) ||
+        doctor.specialty.toLowerCase().includes(query.toLowerCase()) ||
+        doctor.description.toLowerCase().includes(query.toLowerCase())
+    );
+    
+    renderFilteredDoctors(filteredDoctors);
+    
+    if (filteredDoctors.length === 0) {
+        const allDoctorsContainer = document.getElementById('allDoctorsContainer');
+        if (allDoctorsContainer) {
+            allDoctorsContainer.innerHTML = '<p>No doctors match your search. Try different keywords.</p>';
+        }
+    }
+}
 
         // Setup page navigation
         function setupNavigation() {
@@ -3771,33 +4088,53 @@
                 });
             }
 
-            // Login/Signup buttons
-            if (loginBtn) {
-                loginBtn.addEventListener('click', () => {
-                    alert('Login functionality would open here.');
-                });
-            }
+            // Login/Signup buttons 
+        if (loginBtn) {
+             loginBtn.addEventListener('click', () => {
+        if (loginModal) loginModal.style.display = 'flex';
+         });
+        }   
 
-            if (signupBtn) {
-                signupBtn.addEventListener('click', () => {
-                    alert('Sign up functionality would open here.');
-                });
-            }
+        if (signupBtn) {
+            signupBtn.addEventListener('click', () => {
+        if (signupModal) signupModal.style.display = 'flex';
+         });
+        }
 
             // Search buttons
             if (searchBtn) {
-                searchBtn.addEventListener('click', () => {
-                    const searchInput = document.getElementById('searchInput');
-                    alert(`Searching for: ${searchInput?.value || ''}`);
-                });
-            }
+             searchBtn.addEventListener('click', () => {
+         const searchInput = document.getElementById('searchInput');
+         const query = searchInput?.value.trim();
+         if (query) {
+            alert(`Searching for: "${query}". (Mock: Navigating to doctor list.)`);
+            navigateToPage('doctors');  // Navigate to doctors page
+            // Pre-fill and trigger search on doctors page
+            setTimeout(() => {
+                const doctorSearchInput = document.getElementById('doctorSearchInput');
+                if (doctorSearchInput) {
+                    doctorSearchInput.value = query;
+                    performDoctorSearch(query);  // Simulate search
+                }
+                 }, 100);
+                } else {
+                     alert('Please enter a search term.');
+        }
+    });
+}
 
             if (doctorSearchBtn) {
-                doctorSearchBtn.addEventListener('click', () => {
-                    const doctorSearchInput = document.getElementById('doctorSearchInput');
-                    alert(`Searching doctors for: ${doctorSearchInput?.value || ''}`);
-                });
-            }
+    doctorSearchBtn.addEventListener('click', () => {
+        const doctorSearchInput = document.getElementById('doctorSearchInput');
+        const query = doctorSearchInput?.value.trim();
+        if (query) {
+            alert(`Searching doctors for: "${query}".`);
+            performDoctorSearch(query);  // Filter doctors
+        } else {
+            alert('Please enter a search term.');
+        }
+    });
+}
 
             // Specialty cards
             document.querySelectorAll('.specialty-card').forEach(card => {
@@ -3814,6 +4151,133 @@
                 });
             });
         }
+        // ... (existing functions like performDoctorSearch)
+
+// New: Handle login
+function handleLogin(email, password) {
+    const user = users.find(u => u.email === email && u.password === password);
+    if (user) {
+        currentUser = user;
+        localStorage.setItem('currentUser', JSON.stringify(user));
+        updateUserUI();
+        if (loginModal) loginModal.style.display = 'none';
+        alert(`Welcome back, ${user.name}!`);
+    } else {
+        alert('Invalid email or password.');
+    }
+}
+
+// New: Handle signup
+function handleSignup(name, email, password, confirmPassword) {
+    if (password !== confirmPassword) {
+        alert('Passwords do not match.');
+        return;
+    }
+    if (users.some(u => u.email === email)) {
+        alert('Email already exists.');
+        return;
+    }
+    const newUser = { name, email, password };
+    users.push(newUser);
+    localStorage.setItem('users', JSON.stringify(users));
+    currentUser = newUser;
+    localStorage.setItem('currentUser', JSON.stringify(newUser));
+    updateUserUI();
+    if (signupModal) signupModal.style.display = 'none';
+    alert(`Welcome, ${name}! Your account has been created.`);
+}
+
+// New: Update UI based on login state
+function updateUserUI() {
+    const headerControls = document.querySelector('.header-controls');
+    if (!headerControls) return;  // Safety check
+    
+    // Clear any existing welcome/logout elements
+    const existingWelcome = headerControls.querySelector('span');
+    const existingLogout = headerControls.querySelector('button:not(.theme-toggle):not(.accessibility-btn):not(#loginBtn):not(#signupBtn)');
+    if (existingWelcome) existingWelcome.remove();
+    if (existingLogout) existingLogout.remove();
+    
+    if (currentUser) {
+        // Hide login/signup, show welcome and logout
+        if (loginBtn) loginBtn.style.display = 'none';
+        if (signupBtn) signupBtn.style.display = 'none';
+        
+        const welcomeEl = document.createElement('span');
+        welcomeEl.textContent = `Welcome, ${currentUser.name}`;
+        welcomeEl.style.marginRight = '10px';
+        welcomeEl.style.color = 'var(--dark)';
+        
+        const logoutBtn = document.createElement('button');
+        logoutBtn.className = 'btn btn-outline';
+        logoutBtn.textContent = 'Logout';
+        logoutBtn.addEventListener('click', () => {
+            currentUser = null;
+            localStorage.removeItem('currentUser');
+            updateUserUI();  // Refresh UI to show buttons again
+            alert('Logged out successfully.');
+        });
+        
+        headerControls.appendChild(welcomeEl);
+        headerControls.appendChild(logoutBtn);
+    } else {
+        // Show login/signup, ensure they are visible
+        if (loginBtn) loginBtn.style.display = 'inline-block';
+        if (signupBtn) signupBtn.style.display = 'inline-block';
+    }
+}
+
+
+// New: Setup login/signup modal events
+function setupAuthModals() {
+    // Close modals
+    if (closeLoginModal) {
+        closeLoginModal.addEventListener('click', () => {
+            if (loginModal) loginModal.style.display = 'none';
+        });
+    }
+    if (closeSignupModal) {
+        closeSignupModal.addEventListener('click', () => {
+            if (signupModal) signupModal.style.display = 'none';
+        });
+    }
+
+    // Switch between modals
+    if (switchToSignup) {
+        switchToSignup.addEventListener('click', (e) => {
+            e.preventDefault();
+            if (loginModal) loginModal.style.display = 'none';
+            if (signupModal) signupModal.style.display = 'flex';
+        });
+    }
+    if (switchToLogin) {
+        switchToLogin.addEventListener('click', (e) => {
+            e.preventDefault();
+            if (signupModal) signupModal.style.display = 'none';
+            if (loginModal) loginModal.style.display = 'flex';
+        });
+    }
+
+    // Form submissions
+    if (loginForm) {
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            handleLogin(email, password);
+        });
+    }
+    if (signupForm) {
+        signupForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('signupName').value;
+            const email = document.getElementById('signupEmail').value;
+            const password = document.getElementById('signupPassword').value;
+            const confirmPassword = document.getElementById('signupConfirmPassword').value;
+            handleSignup(name, email, password, confirmPassword);
+        });
+    }
+}
 
         // Initialize the application when DOM is loaded
         document.addEventListener('DOMContentLoaded', init);
